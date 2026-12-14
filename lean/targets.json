@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7cdca4596ce813c0de171974ac2d638420814cb1b2912d65187105e76b876109",
-      "source": {
-        "revision": "a0530c4e63158dd31b85ef5665190f2a55c171a1",
-        "path": "README.md",
-        "sha256": "67dae4b208eab20e8eede7d5a5944eede63e98f2f10ceedc7c80c5c2239c5dd2",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, in Number Theory Day, Lecture Notes in Mathematics 626, Springer, 1977, pp. 43–72. Section 6, p. 57, the question about a set of continuum cardinality in the complement of a sum-free set.",
-        "prior_credit": "Paul Erdős posed the question. The Formal Conjectures Authors formalized its statement."
-      },
       "reading": {
         "en": {
           "statement": "Given a sum-free set $S\\subseteq\\mathbb{R}$, must there be a set $A\\subseteq\\mathbb{R}\\setminus S$ of cardinality $|\\mathbb{R}|$ such that $A+A\\subseteq\\mathbb{R}\\setminus S$?",
@@ -35,7 +23,43 @@
           "title": "无和实数集的补集能否容纳连续统大的集合及其和集（Erdős 第 949 题）",
           "value": "明确见证集合的基数以及集合本身和和集都须避开原集合的条件，使证明或反例都能直接回答 Erdős 的提问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空 S 允许 A=ℝ。含 0 的 S 因 0+0=0 无法满足前件。S={1} 时 A 中任何 1/2 都因对角和等于 1 而不合格。有限或可数 A 违反连续统基数要求。",
+        "correspondence": {
+          "conclusion": "对任意满足前件的 S，要求存在一个实数子集 A，使 A 包含于 S 的补集、基数等于连续统，且所有两项和也属于 S 的补集。",
+          "correspondence": "Lean 把英文与中文题面共同给出的存在结论拆成三个合取项。↥A 给出成员子类型，逐对的非成员关系等价于和集包含于补集。[固定主声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/949.lean#L40)",
+          "definitions": "方程 x+y=z 在 S 中无解等价于任意 x,y∈S 均有 x+y∉S。和集枚举 A 中任意两项的和，集合补集相对于实数域。",
+          "hypotheses": "S 可以是任何实数子集，唯一的数学前件是无和。两处加数可以相同，读法与纸本的方程及所有两项和一致。",
+          "reviewer": "site-review-2zuPdekvKAR53Ei9I7tNC8feZij1VLhZViLZdfIsU18",
+          "scope": "审核对象为 main 的原问。纸本随后的 Sidon 句另成条件化子问。已核对 revision 3 的双语题名、题面、定义、定位、作者、归功及学科标签，并用指定 KaTeX 0.19.1 严格渲染两种语言各 4 处题面公式、各 6 处假设公式，20 处均生成 HTML 与 MathML。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15)",
+          "source_statement": "Er77c 印刷第 57 页（PDF 第 15 页）第 6 节，从“Let S be a set of real numbers”到“also belong to the complement of S?”。该段的网页索引是 Erdős Problems 949 的主问。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15) · [Erdős Problems 949](https://www.erdosproblems.com/949#neutral)"
+        },
+        "dependencies": "冻结目标只导入 Mathlib，使用实数加法、集合、补集和基数。固定 Formal Conjectures 主声明给出点态和写法，Sidon 证明依赖额外假设。此审核逐项对照纸本文义与冻结 Lean 源码。[固定来源](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/949.lean#L34)",
+        "domains": "输入和见证均为 Set ℝ，加法发生在 ℝ，基数取见证 A 的成员子类型。任意实数子集均可实例化输入量词，见证所需的唯一大小条件是基数等于连续统。",
+        "evidence": {
+          "audit_sha256": "606535951301cebb9a511fcfbf78d0b29a5663eb8872e57e1dee4b94ca81f610",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95ed4d67e23d4c940b34159c4cec1bdd85381a91050b76b955165a0e21b11d31"
+        },
+        "nonvacuity": "S=(1,2) 是非空无和集，负半轴给出一例同时满足三项要求的连续统见证。全称命题仍须覆盖任意满足无和性的子集。",
+        "preparer": "site-publication-a0530c4e63158dd31b85ef5665190f2a55c171a1",
+        "reviewer": "site-review-2zuPdekvKAR53Ei9I7tNC8feZij1VLhZViLZdfIsU18",
+        "source_sha256": "67dae4b208eab20e8eede7d5a5944eede63e98f2f10ceedc7c80c5c2239c5dd2",
+        "target_digest": "7cdca4596ce813c0de171974ac2d638420814cb1b2912d65187105e76b876109"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, in Number Theory Day, Lecture Notes in Mathematics 626, Springer, 1977, pp. 43–72. Section 6, p. 57, the question about a set of continuum cardinality in the complement of a sum-free set.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question. The Formal Conjectures Authors formalized its statement.",
+        "revision": "a0530c4e63158dd31b85ef5665190f2a55c171a1",
+        "sha256": "67dae4b208eab20e8eede7d5a5944eede63e98f2f10ceedc7c80c5c2239c5dd2"
+      },
+      "state": "ready",
+      "target_digest": "7cdca4596ce813c0de171974ac2d638420814cb1b2912d65187105e76b876109"
     }
   }
 }

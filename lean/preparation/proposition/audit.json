@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "量化域包含空集、有限集和连续统大小的集合。全体实数也在量化域内，因含有 0+0=0 而不满足前件。",
+      "clause": "real-domain",
+      "conclusion": "对每个满足前件的 S，可选取依赖于 S 的实数子集 A，使 A 具有连续统基数并满足两项包含条件。",
+      "definitions": "Set ℝ 是实数上的集合类型，对应纸本的“a set of real numbers”。补集也相对于这个实数域。",
+      "dependencies": "Mathlib 的 ℝ 和 Set 提供实数类型与集合类型。固定上游主声明以相同的 ∀ S : Set ℝ 绑定输入。",
+      "hypotheses": "任取实数子集后，用随后的蕴含前件表达无和性。类型和量词允许任意实数子集，包括不可测集合。",
+      "nonvacuity": "开区间 (1,2) 是非空的合法输入，其中任意两数之和大于 2，因而必在区间之外。",
+      "quantifiers": "最外层全称量化遍历实数的每个子集 S。存在见证 A 的量词位于该全称量词的辖域内。",
+      "scope_and_credit": "对应 Erdős 第 57 页在实数上提出的主问。相邻的实数二分染色问和后续 Sidon 条件问各有单独的陈述。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 0∈S，令 a=b=0 即违反无和性。S={1,2} 也因 1+1=2 被排除，说明对角项确实在前件内。",
+      "clause": "sum-free",
+      "conclusion": "该前件成立时才需取同一个 A 来满足补集、基数和和集三项要求，因而准确表达给定无和 S 的存在问题。",
+      "definitions": "给定 S 中的 a、b，方程 a+b=z 在 S 中有解当且仅当 a+b∈S，因为 z 必等于该和。逐对禁止该成员关系就得到无和性。",
+      "dependencies": "Lean 的受限全称量词转为实数变量与成员假设。Mathlib 实数加法直接解释 a+b，非成员由命题否定解释。",
+      "hypotheses": "全称的非成员条件精确给出蕴含式前件。原文要求方程在 S 中无解，允许变量取同一个实数。",
+      "nonvacuity": "单点集 {1} 满足前件，因为唯一需要检查的和为 2，而 2 不在该集。",
+      "quantifiers": "对 S 中两项独立作全称量化。一旦选定两项，成员测试直接应用于它们的和。",
+      "scope_and_credit": "无和性来自 Erdős 主问的 x+y=z 无解条件。固定 Formal Conjectures 第 41 行采用同一前件。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15) · [固定主声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/949.lean#L40)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S 为空时补集为整个实数域。A 虽可取补集，仍须核对同一个 A 的基数和和集条件。",
+      "clause": "witness-complement",
+      "conclusion": "提供 A 的同时须证明每个 a∈A 都满足 a∉S，该 A 还须具有连续统基数并满足和集限制。",
+      "definitions": "Sᶜ 的成员是所有不属于 S 的实数，故 A ⊆ Sᶜ 等价于 A 和 S 不相交。",
+      "dependencies": "集合包含和补集取 Mathlib 的通常含义。固定上游写作 ∃ A ⊆ Sᶜ，展开后给出同一类型的见证与包含条件。",
+      "hypotheses": "S 为实数无和集是选择 A 的输入条件。A 的成员规避是存在量词内与另外两项并列的要求。",
+      "nonvacuity": "当 S=(1,2) 时，A=(-∞,0) 有连续统基数。它的元素及任意两元素的和均为负实数，三项条件同时成立。",
+      "quantifiers": "对于任意已给定的无和 S，只需存在一个实数子集 A。对 A 中的每个元素，包含关系都要求它在 S 的补集中。",
+      "scope_and_credit": "Erdős 在原文中两次要求落在 S 的补集，第一处限定集合本身，第二处限定各项和。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和有限集均达不到连续统基数，可数无限集也达不到。任何候选 A 作为实数子集，基数至多为连续统。",
+      "clause": "continuum-cardinality",
+      "conclusion": "原文“power c”要求基数恰为连续统。Lean 里的基数等式逐字落实这一要求。",
+      "definitions": "↥A 是由属于 A 的实数组成的子类型，Cardinal.mk 取其基数。Cardinal.continuum 是实数集的基数。",
+      "dependencies": "Mathlib 的 Cardinal.mk_real 将实数基数识别为 continuum。固定上游的 #A = 𝔠 使用相同的基数与常数。",
+      "hypotheses": "主问允许任意基数的无和 S。连续统基数等式只施加在输出见证 A 上。",
+      "nonvacuity": "S 为空时可以取 A=ℝ。开负半轴也有连续统基数，可作为 S=(1,2) 的见证。",
+      "quantifiers": "基数等式约束存在量词所选的整个集合 A。该集合也同时受两项规避条件约束。",
+      "scope_and_credit": "对应 Erdős 原句“of power c”。前文已讨论连续统，题面把 c 写为实数的基数，保留同一规模要求。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 A={a}，和集恰含 2a，逐对判定仍需检查这个值。若同一和有多个表示，所有表示的 S 成员判断一致。",
+      "clause": "sumset-definition",
+      "conclusion": "从 A+A 包含于补集可立即推出任意一对的和不在 S。反过来，每个和集元素都由这样的对给出，因而也属于补集。",
+      "definitions": "点态和集 A+A 由所有可表示为 a+b 且 a、b 都在 A 中的实数组成。逐对检查和就覆盖每个和集元素。",
+      "dependencies": "上游用点态集合加法。固定 Lean 第 49 行的 Set.add_subset_iff 展开与本目标相同的逐对条件。[固定 Lean 声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/949.lean#L48)",
+      "hypotheses": "成员假设只要求两个加数同属见证 A。对 S 的唯一额外输入是前面的无和性。",
+      "nonvacuity": "当 A=(-∞,0) 时，任何和仍为负数，且每个负数 t 都等于 t/2+t/2，所以 A+A 就是负半轴。",
+      "quantifiers": "对 A 中有序选取的 a、b 分别全称量化。交换顺序产生同一个和，取相同元素也会产生该和集中的成员。",
+      "scope_and_credit": "原文第 57 页用所有两项和描述和集。Formal Conjectures 主声明写成 A+A ⊆ Sᶜ。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15) · [固定主声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/949.lean#L40)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如 S=(1,2)，取 A=ℝ∖S 会给出 a=b=3/4，其和为 3/2，违反末项。因此两项规避须同时核对。",
+      "clause": "sumset-complement",
+      "conclusion": "结论精确要求每个两项和位于 S 的补集。和可以位于补集中 A 以外的部分。",
+      "definitions": "一个和属于实数补集当且仅当它不属于 S。将其应用于点态和的每个生成对就得到 Lean 末项。",
+      "dependencies": "固定上游主声明使用点态加法和 Sᶜ。本目标把和集展开为实数加法与非成员判断，语义等价。",
+      "hypotheses": "两项规避条件都引用同一 S 和同一 A。证明末项时可以使用 a∈A、b∈A 以及先前的无和条件。",
+      "nonvacuity": "对 S=(1,2)，A=(−1,0) 为连续统大小，A+A=(−2,0) 也在补集中，而且和集有元素落在 A 外。",
+      "quantifiers": "先选定一个满足基数和包含要求的 A，再对这个 A 的每一对元素作全称量化。",
+      "scope_and_credit": "Erdős 要求和留在补集中。讨论中关于加法闭合的反例已撤回作为本题反例，因为其论证需要 A+A⊆A。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15) · [第 949 题讨论](https://www.erdosproblems.com/forum/discuss/949)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 S={1} 下，点 1/2 属于补集，但凡 A 含 1/2 就因 1/2+1/2=1 而违反末项。",
+      "clause": "equal-summands",
+      "conclusion": "对 a∈A，末项同样推出 2a∉S。该要求与非对角的和一起给出稿件所说的所有两项和。",
+      "definitions": "原方程允许 x=y，普通点态和集也包含每个 a+a。对应两个命题都内含对角项。",
+      "dependencies": "重复取值由 Lean 的全称量词直接允许。a+a 是 Mathlib 定义的普通实数加法。",
+      "hypotheses": "对 a∈S，前件要求 2a∉S。它还要求所有非对角对的和不在 S，合起来给出完整的无和条件。",
+      "nonvacuity": "同一无和集 S={1} 可用负半轴作为连续统见证。所有负数加倍仍为负数，满足对角条件。",
+      "quantifiers": "两处都分别全称量化两个实数变量。对任意第一项，把第二项实例化为同一个值仍在量词范围内。",
+      "scope_and_credit": "原文对 x+y=z 及所有两项和均未要求指标或变量互异。网站题面和固定上游都沿用含对角项的通常定义。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15) · [Erdős Problems 949](https://www.erdosproblems.com/949#neutral)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "95ed4d67e23d4c940b34159c4cec1bdd85381a91050b76b955165a0e21b11d31",
+  "repository": "lean4human/L4H-20261214-015611-FC8A-ContinuumSumsetsOutsideSumFreeSets",
+  "reviewer_operation": "site-review-2zuPdekvKAR53Ei9I7tNC8feZij1VLhZViLZdfIsU18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "纸本 Er77c 第 6 节印刷第 57 页在实数二分染色问之后，单独询问无和集 S 的补集中是否有基数为 c 的集合及其所有两项和。逐项读回得到任意实数子集 S、无和前件、依赖于 S 的实数见证 A、A 位于补集、势恰为 c、所有两项和也位于补集。原书用 x+y=z 无解和所有两项和表示两处逐对条件，均允许同一元素取两次。其后的“If the answer is no”引出 Sidon 条件问。冻结英文、中文和 Lean 完整对应主问，固定上游第 40–42 行也给出同一命题。[原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15) · [固定主声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/949.lean#L40)\n\n肯定证明须从任意无和 S 构造或证明存在一个同时达到基数与两项规避要求的 A。经典地，否定等价于存在一个无和 S，使任意连续统大小的实数子集 A 都含有 S 中的一个元素，或存在 A 中两项之和落入 S。只讨论已在补集中的 A 时，否证就必须对每个这样的 A 找到一个落入 S 的两项和。[Erdős Problems 949](https://www.erdosproblems.com/949#neutral)\n\n固定上游第 40–42 行以 sorry 留下主问。第 47–113 行给的是 Sidon 版本的正向证明。较小基数分支中，极大见证若也小于连续统，则 A、S、S/2 以及由 A 索引的 S−a 的并集仍小于连续统，与极大性所给的覆盖矛盾。该分支适用于所有小于连续统的 S。连续统基数分支从 S 选非零 s，把 S 去掉 s 后平移 −s/2，再删掉与 S 的交集。Sidon 性使交集至多一点，又排除 A 的和落入 S，因为这会给出 S 中一对避开 s 的元素与一对含 s 的元素同和。无和性本身不能推出 Sidon 性，例如 (1,2) 中有 6/5+9/5=7/5+8/5。讨论中的 Baire 性质结果也有额外假设。讨论里针对加法闭合的周期集合例子 S=⋃ₙ∈ℤ[3n+1,3n+2) 可取 A=⋃ₙ≥1[3n,3n+1/2) 来满足本题的要求，因为任意两项偏移之和落在 [0,1)。所核对的材料中，主问仍无完整的肯定证明或反例。[固定 Sidon 证明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/949.lean#L47) · [第 949 题讨论](https://www.erdosproblems.com/forum/discuss/949) · [证明主张页](https://www.erdosproblems.com/forum/thread/949/proof-claims)\n\n同版管理回读的三条引文分别定位原始提问、索引题面和固定 Lean 主声明。三条均未登记 written-proof 或 prior-solution，符合所引内容。原稿在研究论文中以问题形式提出该命题，支持 open-question、research-paper 和 Erdős problems 分类。核心条件是加法避让，目标大小以连续统基数衡量，支持加法组合学和集合论。中英题名、定义、书目、定位与标签含义相符。Erdős 为提问者，Formal Conjectures 作者组为主声明的形式化来源。指定 KaTeX 0.19.1 成功解析两种语言各 4 处题面公式和各 6 处假设公式。渲染式保留了实数域、子集、补集、基数、成员与非成员符号。[原论文书目](https://doi.org/10.1007/BFb0063064) · [原文第 57 页](https://users.renyi.hu/~p_erdos/1976-34.pdf#page=15) · [题面索引](https://www.erdosproblems.com/949#neutral) · [固定主声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/949.lean#L40)",
+  "source_digest": "67dae4b208eab20e8eede7d5a5944eede63e98f2f10ceedc7c80c5c2239c5dd2",
+  "target_id": "proposition"
+}
