@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-015611-FC8A-ContinuumSumsetsOutsideSumFreeSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7cdca4596ce813c0de171974ac2d638420814cb1b2912d65187105e76b876109",
+      "source": {
+        "revision": "2a3ba4f818d4961ee26b67c273f88f0d5c45f238",
+        "path": "README.md",
+        "sha256": "87d27d13bc0fbdeae33b930dfff780b916b63c74279cfa830d24137ea6d10dc9",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, in Number Theory Day, Lecture Notes in Mathematics 626, Springer, 1977, pp. 43–72. Section 6, p. 57, the question about a set of continuum cardinality in the complement of a sum-free set.",
+        "prior_credit": "Paul Erdős posed the question. The Formal Conjectures Authors formalized its statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Given a sum-free set $S\\subseteq\\mathbb{R}$, must there be a set $A\\subseteq\\mathbb{R}\\setminus S$ of cardinality $|\\mathbb{R}|$ such that $A+A\\subseteq\\mathbb{R}\\setminus S$?",
+          "title": "A continuum-sized set and its sumset in the complement of a sum-free set of reals (Erdős Problem 949)",
+          "value": "The target specifies the cardinality of the witness set and both avoidance conditions so that either a proof or a counterexample answers Erdős’s question."
+        },
+        "zh": {
+          "statement": "给定无和集 $S\\subseteq\\mathbb{R}$，是否一定存在基数为 $|\\mathbb{R}|$ 的集合 $A\\subseteq\\mathbb{R}\\setminus S$，使得 $A+A\\subseteq\\mathbb{R}\\setminus S$？",
+          "title": "无和实数集的补集能否容纳连续统大的集合及其和集（Erdős 第 949 题）",
+          "value": "明确见证集合的基数以及集合本身和和集都须避开原集合的条件，使证明或反例都能直接回答 Erdős 的提问。"
+        }
+      }
+    }
+  }
 }
